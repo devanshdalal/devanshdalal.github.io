@@ -43,6 +43,8 @@ The resulting Pages run must target `master`. Do not rerun a rejected `dev` depl
 
 Case studies are written as real `index.html` files inside their URL directories, so GitHub Pages can serve direct visits and refreshes without a rewrite rule. Native navigation links work without JavaScript. React hydrates the professional pages when JavaScript is available; the catalogue remains client-rendered with a no-JavaScript link to GitHub. Legacy `/#/` and `/#/projects` bookmarks redirect to the corresponding direct URL while preserving the query string.
 
+Legacy bookmarks are handled both on first load and when the fragment changes on an already-open homepage. Normal section anchors such as `#contact` are left untouched.
+
 The build also creates `404.html`, `sitemap.xml`, and `robots.txt`. Use the npm build command rather than invoking React Scripts directly, or the prerendering step will be skipped.
 
 ### Customizations
