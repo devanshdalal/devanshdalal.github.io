@@ -1,84 +1,44 @@
 .sort,
 .order {
-  padding: 40px 20px 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
-.sort-heading,
-.order-heading {
-  font-weight: bold;
+.sort legend,
+.order legend {
+  margin-bottom: 10px;
+  padding: 0;
+  color: #536579;
+  font-size: 0.85rem;
 }
 
-.sort-group,
-.order-group {
-  width: 100%;
-  padding-top: 10px;
-  clear: both;
+.sort-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-.sort-item,
-.order-item {
-  position: relative;
-  float: left;
-  padding: 10px 0;
-  min-width: 33%;
-  font-size: 13px;
-  color: #9fa9ba;
-  text-align: center;
-  border: 1px solid #cccfd4;
-  border-left: 0;
+.sort-item {
+  min-height: 44px;
+  padding: 9px 13px;
+  border: 1px solid #c6d3de;
+  border-radius: 5px;
+  background: #fff;
+  color: #536579;
+  font: inherit;
+  font-size: 0.85rem;
   cursor: pointer;
 }
 
-.order-item {
-  width: 50%;
+.sort-item:hover {
+  border-color: #126d79;
+  color: #126d79;
 }
 
-.sort-item.first,
-.order-item.first {
-  border-radius: 3px 0 0 3px;
-  border-left: 1px solid #cccfd4;
-}
-
-.sort-item.last,
-.order-item.last {
-  border-left: none;
-  border-radius: 0 3px 3px 0;
-}
-
-.sort-item.active,
-.order-item.active {
-  border-color: #0078bc;
-  border-right: 1px solid #0078bc;
-  background-color: #e3eefa;
-  color: #0078bc;
-}
-
-.sort-item.active:before,
-.order-item.active:before {
-  content: '';
-  display: block;
-  top: -1px;
-  left: -1px;
-  width: 1px;
-  padding-bottom: 2px;
-  height: 100%;
-  position: absolute;
-  background-color: #0078bc;
-}
-
-.sort-item.first.active:before,
-.order-item.first.active:before {
-  height: 0;
-  padding: 0;
-}
-
-@media (max-width: 900px) {
-  .order {
-    padding: 20px 20px 40px;
-    text-align: center;
-  }
-
-  .sort {
-    text-align: center;
-  }
+.sort-item[aria-pressed='true'] {
+  border-color: #126d79;
+  background: #e4f2f3;
+  color: #0c4d59;
 }

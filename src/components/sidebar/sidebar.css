@@ -1,20 +1,31 @@
 .sidebar {
-  position: fixed;
-  float: left;
-  height: 100%;
-  width: 15%;
-  top: 50px;
-  border-right: 1px solid #ebedf8;
-  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #dce5ed;
 }
 
-@media (max-width: 900px) {
+.repository-sort summary {
+  display: list-item;
+  padding: 10px 0;
+  color: #172b43;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sorting-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-top: 16px;
+}
+
+@media (max-width: 600px) {
   .sidebar {
-    position: relative;
-    float: none;
-    width: 100%;
-    height: auto;
-    top: 0;
-    padding: 0 40px;
+    flex-direction: column;
+    gap: 8px;
   }
 }

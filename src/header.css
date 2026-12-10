@@ -1,27 +1,26 @@
-header {
-  position: fixed;
+.site-header {
+  position: sticky;
   top: 0;
-  padding-top: 5px;
-  width: 100%;
-  border-bottom: 2px solid #ebedf8;
-  background-color: #fff;
-  text-align: center;
-  z-index: 2;
+  z-index: 10;
+  border-bottom: 1px solid #dce5ed;
+  background: #fff;
 }
 
-.back-button {
-  float: right;
-  margin-right: 25px;
-  line-height: 0;
+.site-header-content {
+  display: flex;
+  max-width: 1160px;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 auto;
+  padding: 0 32px;
 }
 
-@media (max-width: 900px) {
-  header {
-    position: relative;
-    padding-bottom: 14px;
-  }
-  .back-button {
-    float: none;
-    margin-right: 0;
+@media (max-width: 600px) {
+  .site-header-content {
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 20px 0;
   }
 }

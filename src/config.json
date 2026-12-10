@@ -1,15 +1,121 @@
 {
-    "DISPLAYNAME": "Devansh",
-    "GITUSER": "devanshdalal",
-    "LINKEDIN": "https://www.linkedin.com/in/devanshdalal",
-    "STACKOVERFLOW": "https://stackoverflow.com/users/3169556/v78",
-    "HACKERRANK": "https://www.hackerrank.com/devanshdalal",
-    "KAGGLE": "https://www.kaggle.com/devanshdalal",
-    "RESEARCHGATE": "https://www.researchgate.net/profile/Devansh_Dalal",
-    "PERSONAS": [
-        "All-Star Dev",
-        "Researcher",
-        "Hacker",
-        "Systems Fanatic"
+  "DISPLAYNAME": "Devansh Dalal",
+  "GITUSER": "devanshdalal",
+  "EMAIL": "devanshdalal2@gmail.com",
+  "LINKEDIN": "https://www.linkedin.com/in/devanshdalal",
+  "STACKOVERFLOW": "https://stackoverflow.com/users/3169556/v78",
+  "HACKERRANK": "https://www.hackerrank.com/devanshdalal",
+  "KAGGLE": "https://www.kaggle.com/devanshdalal",
+  "RESEARCHGATE": "https://www.researchgate.net/profile/Devansh_Dalal",
+  "PROFILE": {
+    "role": "Senior Software Engineer at Microsoft",
+    "headline": "Search & distributed systems",
+    "summary": "10+ years building search infrastructure, data systems, and high-performance backend platforms.",
+    "currentFocus": "Currently working on Rust-based search modernization and AI-assisted relevance evaluation for Microsoft Copilot Search.",
+    "focusAreas": [
+      "Safe C#-to-Rust search migrations",
+      "Differential testing and relevance evaluation",
+      "Telemetry, diagnostics, and rollout readiness"
     ]
+  },
+  "IMPACT": [
+    {
+      "company": "Microsoft",
+      "title": "Safer search modernization",
+      "summary": "Drove parity engineering for the C#-to-Rust Query Analyzer migration.",
+      "contributions": [
+        "Built dual-path telemetry, mismatch diagnostics, and dashboards to identify behavioral and latency regressions.",
+        "Contributed migration validation and staged deployment readiness for Rust-powered OneDrive for Business search."
+      ],
+      "tags": ["Rust", "C#", "Search", "Observability"]
+    },
+    {
+      "company": "Microsoft",
+      "title": "Evaluation that explains regressions",
+      "summary": "Designed and built a reusable differential evaluation framework for legacy and Rust search responses.",
+      "contributions": [
+        "Enabled systematic mismatch classification and separation of service regressions from evaluation-harness artifacts.",
+        "Built an AI-assisted relevance evaluation loop to detect, diagnose, and accelerate remediation of behavioral gaps."
+      ],
+      "tags": ["Differential testing", "Relevance", "AI-assisted evaluation"]
+    },
+    {
+      "company": "Spotnana",
+      "title": "Shared foundations for backend services",
+      "summary": "Built reusable infrastructure for authorization and customer integrations.",
+      "contributions": [
+        "Standardized permission enforcement across services and resources with centralized authorization.",
+        "Built a reusable HR-feed processing framework for employee-profile synchronization.",
+        "Integrated VGS across frontend and backend services to support organization-wide PCI compliance."
+      ],
+      "tags": ["Authorization", "Service integration", "Automation"]
+    },
+    {
+      "company": "ThoughtSpot",
+      "title": "Database performance & visibility",
+      "summary": "Improved Falcon database performance and operational visibility.",
+      "contributions": [
+        "Delivered dictionary compression to improve query performance and reduce storage overhead.",
+        "Developed monitoring and data-load observability tools to make ingestion progress and operational issues easier to inspect."
+      ],
+      "tags": ["Databases", "Compression", "Performance engineering"]
+    }
+  ],
+  "EXPERTISE": [
+    {
+      "title": "Search & evaluation",
+      "description": "Search infrastructure, behavioral parity, differential testing, and AI-assisted relevance evaluation.",
+      "technologies": ["Rust", "C#", "KQL"]
+    },
+    {
+      "title": "Backend platforms",
+      "description": "Cross-service architecture, centralized authorization, reusable integrations, and reliable automation.",
+      "technologies": ["Java", "Spring Boot", "Temporal", "AWS"]
+    },
+    {
+      "title": "Data & performance systems",
+      "description": "Database internals, compression, observability, and performance-critical infrastructure.",
+      "technologies": ["C++", "Kusto", "Elasticsearch", "SQL"]
+    }
+  ],
+  "EXPERIENCE": [
+    {
+      "company": "Microsoft",
+      "url": "https://www.microsoft.com",
+      "role": "Senior Software Engineer",
+      "period": "Mar 2025 - Present",
+      "focus": "Copilot Search Platform"
+    },
+    {
+      "company": "Spotnana",
+      "url": "https://www.spotnana.com",
+      "role": "Software Engineer",
+      "period": "Aug 2020 - Mar 2025",
+      "focus": "Authorization, integrations, and backend infrastructure"
+    },
+    {
+      "company": "ThoughtSpot",
+      "url": "https://www.thoughtspot.com",
+      "role": "Member of Technical Staff, Database Team",
+      "period": "Oct 2017 - Jul 2020",
+      "focus": "Falcon database performance and observability"
+    },
+    {
+      "company": "A.P.T Portfolio",
+      "url": null,
+      "role": "Strategy / Infrastructure Developer",
+      "period": "May 2016 - Sep 2017",
+      "focus": "Low-latency trading infrastructure and index-trading strategies"
+    }
+  ],
+  "EDUCATION": {
+    "institution": "Indian Institute of Technology Delhi",
+    "qualification": "B.Tech. in Computer Science and Engineering",
+    "period": "2012 - 2016"
+  },
+  "ACHIEVEMENTS": [
+    "Winner, NSE-ISB CodeSprint, 2017",
+    "12th place, ACM ICPC 2016 Asia Chennai onsite contest, team SPD_coders",
+    "IIT Delhi Semester Merit Award, received twice"
+  ]
 }

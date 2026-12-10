@@ -1,26 +1,17 @@
-.main-content {
-  width: 82%;
-  float: right;
-  margin-top: 87px;
-  padding-bottom: 20px;
-}
-
-.content-heading {
-  margin-bottom: 20px;
-  font-family: Lato, sans-serif;
-  font-weight: bold;
-  font-size: 21px;
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
 }
 
 @media (max-width: 900px) {
-  .content-heading {
-    text-align: center;
+  .content-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .main-content {
-    width: 100%;
-    padding: 0 40px;
-    margin-top: 20px;
-    float: none;
+@media (max-width: 600px) {
+  .content-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

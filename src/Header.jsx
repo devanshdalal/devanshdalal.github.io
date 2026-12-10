@@ -5,19 +5,16 @@ import Links from './components/header/links/Links';
 
 import './header.css';
 
-const Header = (props) => {
-  const { Component, path } = props;
-
-  return (
-    <div>
-      <header>
-        <LogoButton alt="Logo" />
-        <Links path={path}/>
-      </header>
-      <Component />
-    </div>
-  )
-
-};
+const Header = ({ Component, path }) => (
+  <div>
+    <header className="site-header">
+      <div className="site-header-content">
+        <LogoButton />
+        <Links path={path} />
+      </div>
+    </header>
+    <Component />
+  </div>
+);
 
 export default Header;

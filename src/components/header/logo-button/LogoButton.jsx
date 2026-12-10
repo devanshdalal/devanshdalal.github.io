@@ -1,23 +1,22 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { DISPLAYNAME } from 'config.json';
 
 import './logo-button.css';
-import { getUserInfoCached } from 'utils/helpers';
 
 const LogoButton = () => {
-  const [src, setSrc] = useState('');
-  useEffect(() => {
-    const fetchSrc = async () => {
-      const info = await getUserInfoCached()
-      setSrc(info.avatar_url)
-    };
-    fetchSrc()
-  }, []);
-  
+  const initials = DISPLAYNAME.split(' ')
+    .map((part) => part.charAt(0))
+    .join('');
+
   return (
-    <div className="logo">
-      <img className="logo-icon" src={src} alt="No Logo" />
-    </div>
-  )
+    <Link className="logo" to="/" aria-label={`${DISPLAYNAME} home`}>
+      <span className="logo-mark" aria-hidden="true">
+        {initials}
+      </span>
+      <span>{DISPLAYNAME}</span>
+    </Link>
+  );
 };
 
 export default LogoButton;

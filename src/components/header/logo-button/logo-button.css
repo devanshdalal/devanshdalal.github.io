@@ -1,18 +1,21 @@
 .logo {
-  height: 30px;
-  margin-left: 25px;
-  float: left;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #172b43;
+  font-weight: 700;
+  text-decoration: none;
 }
 
-.logo-icon {
-  height: 100%;
-}
-
-@media (max-width: 900px) {
-  .logo {
-    display: inline-block;
-    margin-left: 0;
-    margin-bottom: 10px;
-    float: none;
-  }
+.logo-mark {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #10263e;
+  color: #b6e9ed;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
 }

@@ -1,11 +1,13 @@
 ## React Profile
+
 ![Logo](public/favicon.ico)
 
 <!-- <p align="center"><img src="./public/favicon.ico" /></p> -->
 
-The project uses the Github API and utilizes the browser's localStorage for persistence. The following instructions will give you a copy of the project on your local machine for development and testing purposes. Its a fully customizable portfolio page, whose content is completely controled by `config.json` file. Just change the details appropriately and your webpage is ready to be deployed.
+The homepage presents professional experience and technical expertise from `src/config.json`, without depending on the GitHub API. The separate **Github Repositories** page automatically lists public, non-fork repositories with descriptions, using the public GitHub API and a ten-minute localStorage cache. It retains date, language, and star sorting without a curated or featured selection.
 
 ### The Competition
+
 This project is actually the result of competition me and my brother([https://github.com/manish-dalal](https://github.com/manish-dalal/manish-dalal.github.io)) had for who makes a better portfolio page. We both shared the ideas and hence both ended up using the github APIs. Feel free to comment in issues.
 
 ### Prerequisites
@@ -16,13 +18,33 @@ Make sure you have NodeJS (v13.0.1 or higher) and npm (v6.12.0 or higher) instal
 
 1.  Clone the repo.
 2.  Install all dependencies using `npm install`.
-3.  Change the user details in `config.json`, and the logo `public/favicon.ico` as desired.
-3.  Start the project by running `npm start`.
-4.  Publish the changes to your github portfolio page using `npm run deploy`.
+3.  Change the user details in `src/config.json`, and the logo `public/favicon.ico` as desired.
+4.  Start the project by running `npm start`.
+5.  Publish the changes to your github portfolio page using `npm run deploy`.
 
 ### Customizations
 
-Customize the appearence of your repoositories on `Projects` section of the page by placing a `logo.png`(preferably a 256 x 256 png file with transparent backround) in their master branch. If no logo file is found, then the repository image is choosen based on the programming language used.
+The homepage uses these sections in `src/config.json`:
+
+- `DISPLAYNAME`, `EMAIL`, and social links control the identity and contact links.
+- `PROFILE` controls the introduction and current focus.
+- `IMPACT` describes selected professional contributions, not featured repositories.
+- `EXPERTISE` groups capabilities and supporting technologies.
+- `EXPERIENCE`, `EDUCATION`, and `ACHIEVEMENTS` provide the career background.
+
+Keep contributions accurate and suitable for public sharing. The page uses web-native content and does not embed or publish a resume PDF. Update the title, description, canonical URL, and social-sharing metadata in `public/index.html` when customizing the identity.
+
+Customize repository images on **Github Repositories** by placing a `logo.png` (preferably a 256 x 256 PNG with a transparent background) in each repository's default branch. If no logo is found, the image falls back to a programming-language icon. GitHub requests follow pagination, report failures and rate limits with a retry option, and never block the professional homepage. No API token is required or included in the client.
+
+### Validation
+
+Run the focused checks with `npm test -- --watchAll=false --runInBand` and create the static production output with `npm run build`.
+
+The existing React Scripts 3 / Webpack 4 toolchain can report `ERR_OSSL_EVP_UNSUPPORTED` on modern Node versions. If that occurs, enable the legacy provider for the build process only:
+
+```powershell
+node --openssl-legacy-provider .\node_modules\react-scripts\scripts\build.js
+```
 
 ### Prettier and Precommit Hooks
 

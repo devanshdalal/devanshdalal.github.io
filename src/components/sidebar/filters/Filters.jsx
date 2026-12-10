@@ -1,83 +1,51 @@
-import React, { Fragment, useState, useEffect } from 'react';
+import React, { Fragment } from 'react';
 import './filters.css';
-import { useIsInitial } from '../../../hooks/useIsInitial';
 
-const SORT_CATEGORIES = ['language', 'stargazers_count', 'created_at'];
-const ORDER_CATEGORIES = ['asc', 'desc'];
+const SORT_CATEGORIES = [
+  { value: 'language', label: 'Language' },
+  { value: 'stargazers_count', label: 'Stars' },
+  { value: 'created_at', label: 'Date' }
+];
+const ORDER_CATEGORIES = [
+  { value: 'asc', label: 'Ascending' },
+  { value: 'desc', label: 'Descending' }
+];
 
-const Sorting = ({ onSortChange }) => {
-  const [sortIndex, setSortIndex] = useState(2);
-  const [orderIndex, setOrderIndex] = useState(1);
-
-  const isInitial = useIsInitial();
-
-  useEffect(() => {
-    if (!isInitial) {
-      applySorting();
-    }
-  }, [sortIndex, orderIndex]);
-
-  const applySorting = () => {
-    const sortName = SORT_CATEGORIES[sortIndex];
-    const orderName = ORDER_CATEGORIES[orderIndex];
-
-    onSortChange(sortName, orderName);
-  };
-
-  const changeSortType = (index) => {
-    if (index === sortIndex) return;
-    setSortIndex(index);
-  };
-
-  const changeOrderBy = (index) => {
-    if (index === orderIndex) return;
-    setOrderIndex(index);
-  };
-
-  return (
-    <Fragment>
-      <div className="sort">
-        <div className="sort-heading">Sort by</div>
-        <div className="sort-group clearfix">
-          <div
-            onClick={() => changeSortType(0)}
-            className={(sortIndex === 0 ? 'active ' : '') + 'sort-item first'}
+const Sorting = ({ onSortChange, sortBy, order }) => (
+  <Fragment>
+    <fieldset className="sort">
+      <legend>Sort by</legend>
+      <div className="sort-group">
+        {SORT_CATEGORIES.map(({ value, label }) => (
+          <button
+            key={value}
+            className="sort-item"
+            type="button"
+            aria-pressed={sortBy === value}
+            onClick={() => onSortChange(value, order)}
           >
-            Type
-          </div>
-          <div
-            onClick={() => changeSortType(1)}
-            className={(sortIndex === 1 ? 'active ' : '') + 'sort-item'}
-          >
-            Stars
-          </div>
-          <div
-            onClick={() => changeSortType(2)}
-            className={(sortIndex === 2 ? 'active ' : '') + 'sort-item last'}
-          >
-            Date
-          </div>
-        </div>
+            {label}
+          </button>
+        ))}
       </div>
-      <div className="order">
-        <div className="order-heading">Order</div>
-        <div className="order-group clearfix">
-          <div
-            onClick={() => changeOrderBy(0)}
-            className={(orderIndex === 0 ? 'active ' : '') + 'order-item first'}
+    </fieldset>
+    <fieldset className="order">
+      <legend>Order</legend>
+      <div className="sort-group">
+        {ORDER_CATEGORIES.map(({ value, label }) => (
+          <button
+            key={value}
+            className="sort-item"
+            type="button"
+            aria-pressed={order === value}
+            onClick={() => onSortChange(sortBy, value)}
           >
-            ASC
-          </div>
-          <div
-            onClick={() => changeOrderBy(1)}
-            className={(orderIndex === 1 ? 'active ' : '') + 'order-item last'}
-          >
-            DESC
-          </div>
-        </div>
+            {label}
+          </button>
+        ))}
       </div>
-    </Fragment>
-  );
-};
+    </fieldset>
+  </Fragment>
+);
 
 export default Sorting;
