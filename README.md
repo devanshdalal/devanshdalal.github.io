@@ -22,6 +22,14 @@ Make sure you have NodeJS (v13.0.1 or higher) and npm (v6.12.0 or higher) instal
 4.  Start the project by running `npm start`.
 5.  Publish the changes to your github portfolio page using `npm run deploy`.
 
+### GitHub Pages publishing
+
+`dev` contains the React source. `master` contains the compiled website and is the only branch allowed to deploy to the `github-pages` environment. In **Settings > Pages**, keep **Deploy from a branch** set to **master / (root)**.
+
+A push to `dev` updates the source; it is not a production deployment. Run `npm run deploy` from the source checkout to build the app, copy the site logo, and publish the contents of `build` to `master`. The publishing command works on Windows as well as other platforms.
+
+The resulting Pages run must target `master`. Do not rerun a rejected `dev` deployment or add `dev` to the environment allowlist: the source branch is not the compiled React site. The publisher preserves the existing `master` history and does not require a force-push.
+
 ### Customizations
 
 The homepage uses these sections in `src/config.json`:
@@ -45,6 +53,8 @@ The existing React Scripts 3 / Webpack 4 toolchain can report `ERR_OSSL_EVP_UNSU
 ```powershell
 node --openssl-legacy-provider .\node_modules\react-scripts\scripts\build.js
 ```
+
+For `npm run deploy` on modern Node, set `$env:NODE_OPTIONS = '--openssl-legacy-provider'` in the same PowerShell session before running the command, so its build lifecycle receives the flag too. This does not change the GitHub Pages environment protection rules.
 
 ### Prettier and Precommit Hooks
 

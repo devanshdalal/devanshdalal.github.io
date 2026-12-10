@@ -21,7 +21,7 @@
     "eject": "react-scripts eject",
     "prettier": "prettier --config ./.prettierrc --write ./**/*.{jsx,js,md,css}",
     "predeploy": "npm run build",
-    "deploy": "cp logo.png build/ && gh-pages -d build public -b master"
+    "deploy": "node -e \"require('fs').copyFileSync('logo.png', require('path').join('build', 'logo.png'))\" && gh-pages -d build -b master"
   },
   "lint-staged": {
     "**/*.{js,json,jsx,css,md}": [
