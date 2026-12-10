@@ -1,15 +1,20 @@
 import React from 'react';
-import { HashRouter, Switch, Route} from 'react-router-dom'
+import { BrowserRouter } from 'react-router-dom';
 import ReactDOM from 'react-dom';
-import App from './App';
-import AboutMe from './AboutMe';
-import Header from './Header'
+import Site from './Site';
 
-ReactDOM.render(
-    <HashRouter>
-        <Switch>
-            <Route path='/projects' render={() => <Header Component={App} path='/projects'/>} />
-            <Route exact path='/' render={() => <Header Component={AboutMe} path='/'/>} />
-        </Switch>
-    </HashRouter>,
-    document.getElementById('root'));
+const { pathname, search, hash } = window.location;
+
+if (pathname === '/' && /^#\/(?:projects\/?)?$/.test(hash)) {
+  const destination = hash === '#/' ? '/' : '/projects/';
+  window.location.replace(`${destination}${search}`);
+} else {
+  const root = document.getElementById('root');
+  const render = root.hasChildNodes() ? ReactDOM.hydrate : ReactDOM.render;
+  render(
+    <BrowserRouter>
+      <Site />
+    </BrowserRouter>,
+    root
+  );
+}

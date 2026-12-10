@@ -1,10 +1,12 @@
-## React Profile
+## Devansh Dalal - Engineering Portfolio
 
 ![Logo](public/favicon.ico)
 
 <!-- <p align="center"><img src="./public/favicon.ico" /></p> -->
 
-The homepage presents professional experience and technical expertise from `src/config.json`, without depending on the GitHub API. The separate **Github Repositories** page automatically lists public, non-fork repositories with descriptions, using the public GitHub API and a ten-minute localStorage cache. It retains date, language, and star sorting without a curated or featured selection.
+The homepage presents a career spanning performance-sensitive infrastructure, backend platforms, and search modernization. Three engineering case studies describe contribution scope, approach, engineering considerations, and qualitative outcomes. Professional content comes from `src/config.json` and does not depend on the GitHub API.
+
+The separate **Github Repositories** page, reached through **Code**, still automatically lists public, non-fork repositories with descriptions, using the public GitHub API and a ten-minute localStorage cache. It retains date, language, and star sorting without a curated or featured selection. GitHub account settings, profile content, and pins are not managed by this project.
 
 ### The Competition
 
@@ -30,17 +32,38 @@ A push to `dev` updates the source; it is not a production deployment. Run `npm 
 
 The resulting Pages run must target `master`. Do not rerun a rejected `dev` deployment or add `dev` to the environment allowlist: the source branch is not the compiled React site. The publisher preserves the existing `master` history and does not require a force-push.
 
+### Static content and shareable URLs
+
+`npm run build` runs `scripts/prerender.js` after the React build, using jsdom already supplied by the existing React Scripts toolchain. It renders the production bundle into HTML for the homepage, each case study, and the not-found page. Each case study gets its own title, description, canonical URL, and social-sharing metadata.
+
+- `/work/search-modernization/`
+- `/work/shared-authorization/`
+- `/work/database-performance/`
+- `/projects/` (live repository catalogue)
+
+Case studies are written as real `index.html` files inside their URL directories, so GitHub Pages can serve direct visits and refreshes without a rewrite rule. Native navigation links work without JavaScript. React hydrates the professional pages when JavaScript is available; the catalogue remains client-rendered with a no-JavaScript link to GitHub. Legacy `/#/` and `/#/projects` bookmarks redirect to the corresponding direct URL while preserving the query string.
+
+The build also creates `404.html`, `sitemap.xml`, and `robots.txt`. Use the npm build command rather than invoking React Scripts directly, or the prerendering step will be skipped.
+
 ### Customizations
 
 The homepage uses these sections in `src/config.json`:
 
 - `DISPLAYNAME`, `EMAIL`, and social links control the identity and contact links.
-- `PROFILE` controls the introduction and current focus.
-- `IMPACT` describes selected professional contributions, not featured repositories.
+- `PROFILE` controls the introduction, current focus, and career through-line.
+- `CASE_STUDIES` controls both the homepage work cards and the full case-study pages. Slugs must be unique lowercase URL segments. The diagrams are conceptual illustrations, not internal production topologies.
 - `EXPERTISE` groups capabilities and supporting technologies.
 - `EXPERIENCE`, `EDUCATION`, and `ACHIEVEMENTS` provide the career background.
 
-Keep contributions accurate and suitable for public sharing. The page uses web-native content and does not embed or publish a resume PDF. Update the title, description, canonical URL, and social-sharing metadata in `public/index.html` when customizing the identity.
+Keep contributions accurate and suitable for public sharing. Case studies separate personal contribution from broader team rollout work and do not invent impact figures, architectural details, or leadership scope. Add measurements only when verified and approved for publication. The page uses web-native content and does not embed or publish a resume PDF; **Resume on request** opens an email request instead.
+
+Update the title, description, canonical URL, and social-sharing metadata in `public/index.html` when customizing the identity. The checked-in `public/social-preview.png` is a 1200 x 630 text-based sharing card. On Windows, regenerate it from the profile name, headline, and role with:
+
+```powershell
+.\scripts\generate-social-card.ps1
+```
+
+This optional graphics script uses Windows System.Drawing; it is not required for builds on other operating systems.
 
 Customize repository images on **Github Repositories** by placing a `logo.png` (preferably a 256 x 256 PNG with a transparent background) in each repository's default branch. If no logo is found, the image falls back to a programming-language icon. GitHub requests follow pagination, report failures and rate limits with a retry option, and never block the professional homepage. No API token is required or included in the client.
 
@@ -51,7 +74,8 @@ Run the focused checks with `npm test -- --watchAll=false --runInBand` and creat
 The existing React Scripts 3 / Webpack 4 toolchain can report `ERR_OSSL_EVP_UNSUPPORTED` on modern Node versions. If that occurs, enable the legacy provider for the build process only:
 
 ```powershell
-node --openssl-legacy-provider .\node_modules\react-scripts\scripts\build.js
+$env:NODE_OPTIONS = '--openssl-legacy-provider'
+npm run build
 ```
 
 For `npm run deploy` on modern Node, set `$env:NODE_OPTIONS = '--openssl-legacy-provider'` in the same PowerShell session before running the command, so its build lifecycle receives the flag too. This does not change the GitHub Pages environment protection rules.

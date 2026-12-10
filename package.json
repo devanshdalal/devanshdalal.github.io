@@ -1,5 +1,5 @@
 {
-  "homepage": "http://devanshdalal.github.io",
+  "homepage": "https://devanshdalal.github.io",
   "name": "react-github-portfolio",
   "version": "0.1.0",
   "private": true,
@@ -17,6 +17,7 @@
     "precommit": "lint-staged",
     "start": "react-scripts start",
     "build": "react-scripts build",
+    "postbuild": "node scripts/prerender.js",
     "test": "react-scripts test --env=jsdom",
     "eject": "react-scripts eject",
     "prettier": "prettier --config ./.prettierrc --write ./**/*.{jsx,js,md,css}",

@@ -2,62 +2,145 @@
   "DISPLAYNAME": "Devansh Dalal",
   "GITUSER": "devanshdalal",
   "EMAIL": "devanshdalal2@gmail.com",
-  "LINKEDIN": "https://www.linkedin.com/in/devanshdalal",
+  "LINKEDIN": "https://www.linkedin.com/in/devanshdalal/",
   "STACKOVERFLOW": "https://stackoverflow.com/users/3169556/v78",
-  "HACKERRANK": "https://www.hackerrank.com/devanshdalal",
-  "KAGGLE": "https://www.kaggle.com/devanshdalal",
-  "RESEARCHGATE": "https://www.researchgate.net/profile/Devansh_Dalal",
   "PROFILE": {
     "role": "Senior Software Engineer at Microsoft",
-    "headline": "Search & distributed systems",
-    "summary": "10+ years building search infrastructure, data systems, and high-performance backend platforms.",
+    "headline": "Search infrastructure. Safer migrations. Reliable systems.",
+    "summary": "10+ years across search, backend platforms, database internals, and low-latency infrastructure.",
     "currentFocus": "Currently working on Rust-based search modernization and AI-assisted relevance evaluation for Microsoft Copilot Search.",
-    "focusAreas": [
-      "Safe C#-to-Rust search migrations",
-      "Differential testing and relevance evaluation",
-      "Telemetry, diagnostics, and rollout readiness"
+    "careerStory": "From low-latency trading and database internals to shared backend platforms and search modernization, my work connects performance, reliability, and reusable engineering foundations.",
+    "careerThread": [
+      {
+        "title": "Performance",
+        "description": "Low-latency infrastructure and database internals"
+      },
+      {
+        "title": "Platforms",
+        "description": "Shared authorization and reusable integrations"
+      },
+      {
+        "title": "Search",
+        "description": "Behavioral parity, evaluation, and migration readiness"
+      }
     ]
   },
-  "IMPACT": [
+  "CASE_STUDIES": [
     {
+      "slug": "search-modernization",
       "company": "Microsoft",
-      "title": "Safer search modernization",
-      "summary": "Drove parity engineering for the C#-to-Rust Query Analyzer migration.",
-      "contributions": [
-        "Built dual-path telemetry, mismatch diagnostics, and dashboards to identify behavioral and latency regressions.",
+      "title": "Modernizing search without losing behavior",
+      "summary": "Parity engineering and differential evaluation for a C#-to-Rust search migration.",
+      "outcome": "Reusable evaluation and diagnostics that distinguish service regressions from evaluation artifacts.",
+      "context": "Moving a search implementation from C# to Rust requires more than a successful port. Behavioral differences and latency regressions need to be identified, and a response mismatch must be separated from problems in the evaluation setup.",
+      "ownership": "I drove parity engineering for the Query Analyzer migration, designed and built a reusable differential evaluation framework, and built an AI-assisted relevance evaluation loop. I also contributed migration validation and staged deployment readiness for the wider rollout.",
+      "approach": [
+        {
+          "title": "Make differences observable",
+          "description": "Built dual-path telemetry, mismatch diagnostics, and dashboards to identify behavioral and latency regressions."
+        },
+        {
+          "title": "Classify before diagnosing",
+          "description": "Designed differential response evaluation that separates service regressions from test-harness and authentication artifacts."
+        },
+        {
+          "title": "Connect evaluation with migration readiness",
+          "description": "Built an AI-assisted relevance evaluation loop to detect and diagnose behavioral gaps between the legacy and Rust implementations, alongside migration validation."
+        }
+      ],
+      "consideration": "A response difference is a signal, not automatically a service regression. Behavioral parity and relevance evaluation answer related but different questions; both need diagnostics that make the evidence inspectable.",
+      "evidenceTitle": "Validation and rollout contribution",
+      "evidence": "Dual-path telemetry, mismatch classification, and diagnostic dashboards made behavioral and latency differences inspectable. I contributed validation and staged deployment readiness to the global rollout of Rust-powered OneDrive for Business search.",
+      "outcomes": [
+        "Delivered a reusable differential evaluation framework for legacy and Rust search responses.",
+        "Enabled systematic separation of service regressions from evaluation-harness and authentication artifacts.",
         "Contributed migration validation and staged deployment readiness for Rust-powered OneDrive for Business search."
       ],
-      "tags": ["Rust", "C#", "Search", "Observability"]
+      "diagram": {
+        "title": "From response differences to diagnostic evidence",
+        "flows": [
+          [
+            "Legacy and Rust responses",
+            "Differential comparison",
+            "Mismatch classification",
+            "Diagnostics and validation"
+          ]
+        ]
+      },
+      "tags": ["Rust", "C#", "Search", "Differential evaluation"]
     },
     {
-      "company": "Microsoft",
-      "title": "Evaluation that explains regressions",
-      "summary": "Designed and built a reusable differential evaluation framework for legacy and Rust search responses.",
-      "contributions": [
-        "Enabled systematic mismatch classification and separation of service regressions from evaluation-harness artifacts.",
-        "Built an AI-assisted relevance evaluation loop to detect, diagnose, and accelerate remediation of behavioral gaps."
-      ],
-      "tags": ["Differential testing", "Relevance", "AI-assisted evaluation"]
-    },
-    {
+      "slug": "shared-authorization",
       "company": "Spotnana",
-      "title": "Shared foundations for backend services",
-      "summary": "Built reusable infrastructure for authorization and customer integrations.",
-      "contributions": [
-        "Standardized permission enforcement across services and resources with centralized authorization.",
-        "Built a reusable HR-feed processing framework for employee-profile synchronization.",
-        "Integrated VGS across frontend and backend services to support organization-wide PCI compliance."
+      "title": "A shared foundation for authorization",
+      "summary": "A centralized authorization layer for consistent permission enforcement across internal services and resources.",
+      "outcome": "A common authorization mechanism rather than repeated permission enforcement in individual services.",
+      "context": "Authorization is a cross-service concern: permission checks need to be consistent even when the services and resources they protect differ. My work at Spotnana included building the shared infrastructure behind that enforcement.",
+      "ownership": "I designed and implemented a centralized authorization layer using Himeji, standardizing permission enforcement across internal services and resources.",
+      "approach": [
+        {
+          "title": "Build a shared enforcement mechanism",
+          "description": "Designed and implemented the centralized authorization layer instead of treating permission enforcement as an isolated concern in each service."
+        },
+        {
+          "title": "Work across service and resource boundaries",
+          "description": "Standardized permission enforcement across internal services and the resources they expose."
+        }
       ],
-      "tags": ["Authorization", "Service integration", "Automation"]
+      "consideration": "A shared authorization layer brings consistency to a cross-cutting concern. The important engineering boundary is between the common enforcement mechanism and the services and resources it protects.",
+      "evidenceTitle": "Related platform work",
+      "evidence": "The same platform focus extended to a reusable HR-feed processing framework for employee-profile synchronization, reducing duplicated customer integration logic. I also integrated VGS across frontend and backend services to support organization-wide PCI compliance.",
+      "outcomes": [
+        "Delivered a centralized authorization layer using Himeji.",
+        "Standardized permission enforcement across internal services and resources.",
+        "Built reusable integration infrastructure alongside the authorization work."
+      ],
+      "diagram": {
+        "title": "A common mechanism across service boundaries",
+        "flows": [
+          [
+            "Internal services",
+            "Shared authorization layer",
+            "Permission enforcement",
+            "Protected resources"
+          ]
+        ]
+      },
+      "tags": ["Authorization", "Backend platforms", "Service integration"]
     },
     {
+      "slug": "database-performance",
       "company": "ThoughtSpot",
-      "title": "Database performance & visibility",
-      "summary": "Improved Falcon database performance and operational visibility.",
-      "contributions": [
-        "Delivered dictionary compression to improve query performance and reduce storage overhead.",
-        "Developed monitoring and data-load observability tools to make ingestion progress and operational issues easier to inspect."
+      "title": "Database performance, with operational visibility",
+      "summary": "Dictionary compression and data-load observability in Falcon.",
+      "outcome": "A database compression capability alongside better visibility into ingestion progress and operational issues.",
+      "context": "Database engineering connects how data is represented with how efficiently it can be queried and operated. On ThoughtSpot's database team, I worked on both Falcon's compression capabilities and its operational visibility.",
+      "ownership": "I delivered dictionary compression in Falcon to improve query performance and reduce storage overhead. I also developed monitoring and data-load observability tools for the database.",
+      "approach": [
+        {
+          "title": "Work on the data representation",
+          "description": "Implemented dictionary compression in Falcon, with query performance and storage overhead as the objectives."
+        },
+        {
+          "title": "Make ingestion progress inspectable",
+          "description": "Developed monitoring and data-load observability tools to improve visibility into ingestion progress and operational issues."
+        }
       ],
+      "consideration": "Compression is not only a storage concern: representation size and the work required to encode or decode data must be considered alongside query execution. Operational visibility is a separate, complementary part of running a database.",
+      "evidenceTitle": "Performance and operations",
+      "evidence": "Dictionary compression addressed the database representation, while monitoring and data-load tools made ingestion progress and operational issues inspectable. Together, this work spans database internals and operational tooling.",
+      "outcomes": [
+        "Delivered dictionary compression as a Falcon database capability.",
+        "Built tools that made data-load progress and operational issues easier to inspect.",
+        "Contributed across database internals and observability, rather than only application-level database usage."
+      ],
+      "diagram": {
+        "title": "Two complementary areas of database work",
+        "flows": [
+          ["Database internals", "Dictionary compression"],
+          ["Database operations", "Data-load observability"]
+        ]
+      },
       "tags": ["Databases", "Compression", "Performance engineering"]
     }
   ],

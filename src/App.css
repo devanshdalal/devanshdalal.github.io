@@ -40,6 +40,51 @@ img {
   height: auto;
 }
 
+[tabindex='-1'] {
+  scroll-margin-top: 112px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: -80px;
+  left: 20px;
+  z-index: 20;
+  padding: 12px 20px;
+  border-radius: 4px;
+  background: #10263e;
+  color: #fff;
+}
+
+.skip-link:focus {
+  top: 12px;
+  color: #fff;
+}
+
+.not-found {
+  min-height: 70vh;
+}
+
+.not-found .button {
+  margin-top: 20px;
+}
+
+.no-script-note {
+  max-width: 1160px;
+  margin: 24px auto;
+  padding: 0 24px;
+  color: #536579;
+  line-height: 1.75;
+}
+
 .repositories-page {
   max-width: 1160px;
   min-height: 70vh;
@@ -87,6 +132,10 @@ img {
 }
 
 @media (max-width: 600px) {
+  [tabindex='-1'] {
+    scroll-margin-top: 160px;
+  }
+
   .repositories-page {
     padding: 36px 20px 48px;
   }

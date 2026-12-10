@@ -23,7 +23,7 @@
 @media (max-width: 600px) {
   .header-navigation {
     justify-content: center;
-    gap: 24px;
+    gap: 20px;
   }
 
   .header-links {

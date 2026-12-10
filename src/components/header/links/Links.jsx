@@ -1,24 +1,24 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-
 import './links.css';
 
 const Links = ({ path }) => (
   <nav className="header-navigation" aria-label="Main navigation">
-    <Link
-      to="/"
+    <a className="header-links" href="/#engineering-impact">
+      Work
+    </a>
+    <a className="header-links" href="/#experience">
+      Experience
+    </a>
+    <a
+      href="/projects/"
       className="header-links"
-      aria-current={path === '/' ? 'page' : undefined}
+      aria-current={/^\/projects\/?$/.test(path) ? 'page' : undefined}
     >
-      About Me
-    </Link>
-    <Link
-      to="/projects"
-      className="header-links"
-      aria-current={path === '/projects' ? 'page' : undefined}
-    >
-      Github Repositories
-    </Link>
+      Code
+    </a>
+    <a className="header-links" href="/#contact">
+      Contact
+    </a>
   </nav>
 );
 

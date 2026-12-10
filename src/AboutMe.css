@@ -140,13 +140,29 @@
   display: grid;
   gap: 18px;
   margin: 0;
-  padding-left: 18px;
+  padding: 0;
   color: #d3deea;
   line-height: 1.6;
+  list-style: none;
 }
 
-.focus-panel li::marker {
-  color: #8edbe0;
+.focus-panel li {
+  padding-left: 16px;
+  border-left: 2px solid #8edbe0;
+}
+
+.focus-panel strong,
+.focus-panel span {
+  display: block;
+}
+
+.focus-panel strong {
+  margin-bottom: 4px;
+  color: #f4f8fc;
+}
+
+.focus-panel span {
+  font-size: 0.9rem;
 }
 
 .company-strip {
@@ -206,7 +222,7 @@
 
 .impact-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -236,6 +252,19 @@
 .card-summary {
   margin: 0 0 18px;
   line-height: 1.65;
+}
+
+.card-outcome {
+  margin: 0 0 26px;
+  color: #536579;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.case-link {
+  align-self: flex-start;
+  margin-top: auto;
+  font-weight: 700;
 }
 
 .contribution-list {
@@ -392,6 +421,12 @@
   margin-top: 30px;
 }
 
+.contact-intro {
+  max-width: 640px;
+  color: #d3deea;
+  line-height: 1.75;
+}
+
 .elsewhere-links {
   gap: 12px 20px;
   margin-top: 36px;
@@ -406,7 +441,8 @@
   }
 
   .hero-content,
-  .career-section {
+  .career-section,
+  .impact-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 

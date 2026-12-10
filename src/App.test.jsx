@@ -1,7 +1,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 import { act } from 'react-dom/test-utils';
+import { MemoryRouter } from 'react-router-dom';
 import App from './App';
+import Site from './Site';
+import { CASE_STUDIES, LINKEDIN } from './config.json';
 import { getRepositoriesCached } from './utils/helpers';
 
 jest.mock('./utils/helpers', () => ({
@@ -114,3 +117,74 @@ it('distinguishes an empty catalogue from an unfinished request', async () => {
   );
   expect(container.querySelector('[role="alert"]')).toBeNull();
 });
+
+it('links the professional homepage to readable case studies without fetching repositories', () => {
+  act(() => {
+    ReactDOM.render(
+      <MemoryRouter initialEntries={['/']}>
+        <Site />
+      </MemoryRouter>,
+      container
+    );
+  });
+
+  expect(container.querySelectorAll('.case-link')).toHaveLength(3);
+  for (const study of CASE_STUDIES) {
+    expect(
+      container.querySelector(`a[href="/work/${study.slug}/"]`)
+    ).not.toBeNull();
+  }
+  expect(container.querySelector('#experience')).not.toBeNull();
+  expect(container.querySelector('#contact')).not.toBeNull();
+  expect(container.querySelector(`a[href="${LINKEDIN}"]`)).not.toBeNull();
+  expect(container.querySelector('a[href*="Resume%20request"]')).not.toBeNull();
+  expect(getRepositoriesCached).not.toHaveBeenCalled();
+});
+
+it.each(CASE_STUDIES)(
+  'renders the $slug case study directly with ownership, outcomes, and related work',
+  (study) => {
+    act(() => {
+      ReactDOM.render(
+        <MemoryRouter initialEntries={[`/work/${study.slug}/`]}>
+          <Site />
+        </MemoryRouter>,
+        container
+      );
+    });
+
+    expect(container.querySelector('h1').textContent).toBe(study.title);
+    expect(
+      container.querySelector('#role-heading').parentElement.textContent
+    ).toContain(study.ownership);
+    expect(container.querySelector('.case-outcomes').textContent).toContain(
+      study.outcomes[0]
+    );
+    expect(container.querySelectorAll('.diagram-flow')).toHaveLength(
+      study.diagram.flows.length
+    );
+    expect(container.querySelectorAll('.related-studies a')).toHaveLength(2);
+    expect(getRepositoriesCached).not.toHaveBeenCalled();
+  }
+);
+
+it.each(['/work/unknown/', '/missing-page/'])(
+  'shows a useful not-found page for %s instead of an empty screen',
+  (pathname) => {
+    act(() => {
+      ReactDOM.render(
+        <MemoryRouter initialEntries={[pathname]}>
+          <Site />
+        </MemoryRouter>,
+        container
+      );
+    });
+
+    expect(container.querySelector('h1').textContent).toContain(
+      'could not be found'
+    );
+    expect(
+      container.querySelector('main a[href="/#engineering-impact"]')
+    ).not.toBeNull();
+  }
+);

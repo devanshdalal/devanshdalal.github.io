@@ -52,7 +52,7 @@ const App = () => {
   };
 
   return (
-    <main className="repositories-page">
+    <main className="repositories-page" id="main-content" tabIndex={-1}>
       <div className="repositories-heading">
         <p className="eyebrow">Public code</p>
         <h1>Github Repositories</h1>
