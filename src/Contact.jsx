@@ -1,11 +1,5 @@
 import React from 'react';
-import {
-  DISPLAYNAME,
-  EMAIL,
-  GITUSER,
-  LINKEDIN,
-  STACKOVERFLOW
-} from './config.json';
+import { EMAIL, GITUSER, LINKEDIN, RESUME, STACKOVERFLOW } from './config.json';
 
 const Contact = () => (
   <section
@@ -18,21 +12,14 @@ const Contact = () => (
       <p className="eyebrow">Contact</p>
       <h2 id="contact-heading">Let's talk search, systems, and engineering.</h2>
       <p className="contact-intro">
-        For a fuller professional background, you can request my resume by
-        email.
+        For a fuller professional background, view my resume.
       </p>
       <div className="contact-links">
         <a className="button" href={`mailto:${EMAIL}`}>
           Email me
         </a>
         <a href={LINKEDIN}>LinkedIn</a>
-        <a
-          href={`mailto:${EMAIL}?subject=${encodeURIComponent(
-            `Resume request - ${DISPLAYNAME}`
-          )}`}
-        >
-          Resume on request
-        </a>
+        <a href={RESUME}>View resume</a>
         <a href={`https://github.com/${GITUSER}`}>GitHub</a>
       </div>
       <div className="elsewhere-links">

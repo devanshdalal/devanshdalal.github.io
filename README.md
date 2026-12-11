@@ -51,13 +51,13 @@ The build also creates `404.html`, `sitemap.xml`, and `robots.txt`. Use the npm 
 
 The homepage uses these sections in `src/config.json`:
 
-- `DISPLAYNAME`, `EMAIL`, and social links control the identity and contact links.
+- `DISPLAYNAME`, `EMAIL`, `RESUME`, and social links control the identity and contact links.
 - `PROFILE` controls the introduction, current focus, and career through-line.
 - `CASE_STUDIES` controls both the homepage work cards and the full case-study pages. Slugs must be unique lowercase URL segments. The diagrams are conceptual illustrations, not internal production topologies.
 - `EXPERTISE` groups capabilities and supporting technologies.
 - `EXPERIENCE`, `EDUCATION`, and `ACHIEVEMENTS` provide the career background.
 
-Keep contributions accurate and suitable for public sharing. Case studies separate personal contribution from broader team rollout work and do not invent impact figures, architectural details, or leadership scope. Add measurements only when verified and approved for publication. The page uses web-native content and does not embed or publish a resume PDF; **Resume on request** opens an email request instead.
+Keep contributions accurate and suitable for public sharing. Case studies separate personal contribution from broader team rollout work and do not invent impact figures, architectural details, or leadership scope. Add measurements only when verified and approved for publication. The page uses web-native content; **View resume** links to the external URL in `RESUME` without embedding or publishing a PDF copy.
 
 Update the title, description, canonical URL, and social-sharing metadata in `public/index.html` when customizing the identity. The checked-in `public/social-preview.png` is a 1200 x 630 text-based sharing card. On Windows, regenerate it from the profile name, headline, and role with:
 

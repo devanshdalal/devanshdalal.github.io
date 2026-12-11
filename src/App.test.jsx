@@ -4,7 +4,7 @@ import { act } from 'react-dom/test-utils';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 import Site from './Site';
-import { CASE_STUDIES, LINKEDIN } from './config.json';
+import { CASE_STUDIES, LINKEDIN, RESUME } from './config.json';
 import { getRepositoriesCached } from './utils/helpers';
 
 jest.mock('./utils/helpers', () => ({
@@ -137,7 +137,9 @@ it('links the professional homepage to readable case studies without fetching re
   expect(container.querySelector('#experience')).not.toBeNull();
   expect(container.querySelector('#contact')).not.toBeNull();
   expect(container.querySelector(`a[href="${LINKEDIN}"]`)).not.toBeNull();
-  expect(container.querySelector('a[href*="Resume%20request"]')).not.toBeNull();
+  expect(
+    container.querySelector(`#contact a[href="${RESUME}"]`).textContent
+  ).toBe('View resume');
   expect(getRepositoriesCached).not.toHaveBeenCalled();
 });
 
@@ -164,6 +166,9 @@ it.each(CASE_STUDIES)(
       study.diagram.flows.length
     );
     expect(container.querySelectorAll('.related-studies a')).toHaveLength(2);
+    expect(
+      container.querySelector(`#contact a[href="${RESUME}"]`).textContent
+    ).toBe('View resume');
     expect(getRepositoriesCached).not.toHaveBeenCalled();
   }
 );
